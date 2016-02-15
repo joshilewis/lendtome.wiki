@@ -32,23 +32,19 @@ Returns [HTTP400/BadRequest:User has already opened a library] if authenticated 
 
 Calls to List Libraries, List Library Links and Search Libraries (described below) return a '**LibrarySearchResult**':
 
-    {
-    	"payload": [{
+    [
+		{
 	    	"id": "<LibraryId:UUID>",
 	    	"name": "<Name of Library:string>"
 	    },
 	    {
 	    	"id": "<LibraryId:UUID>",
 	    	"name": "<Name of Library:string>"
-	    }],
-    	"code": 200
-    }
+	    }
+	]
 
 A LibrarySearchResult with no records, e.g. a Search that matches nothing, returns the following:
-    {
-    	"payload": [],
-    	"code": 200
-    }
+    []
 
 ### Listing your Libraries
 This shows you all the Libraries you Administer (currently only your single 'personal' Library).
@@ -69,8 +65,8 @@ GET to `/libraries/<libraryId:UUID>/books`
 
 Returns BookSearchResult:
 
-    {
-    	"payload": [{
+    [
+		{
     		"libraryId": "<LibraryId:UUID>",
     		"libraryName": "<Lbrary name:string>",
     		"title": "<Book title:string>",
@@ -83,9 +79,8 @@ Returns BookSearchResult:
     		"title": "<Book title:string>",
     		"author": "<Book author:string>",
     		"isbn": "<Book isbn:string>"
-    	}],
-    	"code": 200
-    }
+    	}
+	]
 
 ### Adding Books
 
@@ -128,49 +123,46 @@ Listing Library Links
 
 GET to `/libraries/<LibraryId:UUID>/links/` returns:
 
-    {
-    	"payload": [{
+	[
+		{
     		"id": "<LibraryId:UUID>",
     		"name": "<Name of Library:string>"
     	},
     	{
     		"id": "<LibraryId:UUID>",
     		"name": "<Name of Library:string>"
-    	}],
-    	"code": 200
-    }
+    	}
+	]
 
 ### Listing Sent Link Requests
 
 GET to `/libraries/<LibraryId:UUID>/links/sent/` returns:
 
-    {
-    	"payload": [{   
+	[
+		{   
     		"id": "<LibraryId:UUID>",
     		"name": "<Name of Library:string>"
     	},
     	{
     		"id": "<LibraryId:UUID>",
     		"name": "<Name of Library:string>"
-    	}],
-    	"code": 200
-    }
+    	}
+	]
 
 ### Listing Received Link Requests
 
 GET to `/libraries/<LibraryId:UUID>/links/received/` returns:
 
-    {
-    	"payload": [{
+	[
+		{
     		"id": "<LibraryId:UUID>",
     		"name": "<Name of Library:string>"
     	},
     	{
     		"id": "<LibraryId:UUID>",
     		"name": "<Name of Library:string>"
-    	}],
-    	"code": 200
-    }
+    	}
+	]
 
 ### Requesting Library Links
 
