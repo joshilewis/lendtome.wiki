@@ -30,7 +30,7 @@ Returns [HTTP201] if successful, i.e. library has been created.
 
 Returns [HTTP400/BadRequest:User has already opened a library] if authenticated user has already opened a library
 
-Calls to List Libraries, List Library Links and Search Libraries (described below) return a '**LibrarySearchResult**':
+All GET Library calls (ListLibraries, ListLibraryLinks, SearchLibraries, ListSentRequests, ListReceivedRequests) return a plurality of '**LibrarySearchResult**s':
 
     [
 		{
@@ -56,6 +56,61 @@ This is how you find other Libraries, with which to Link.
 
 To Search for Libraries, GET to /libraries/<search string:string>. E.g. `/libraries/Jos`
 
+### Listing existing Library Links
+This shows which Libraries are already Linked to the Library specified in the URI
+
+To List the Library's existing Links, GET to `/libraries/<LibraryId:UUID>/links/`
+
+### Listing Sent Link Requests
+This shows the Libraries to which the Library specified in the URI has Sent Link Requests (that have not been accepted)
+
+To List the Libraries to which the specified Library has sent unaccepted Link Requests, GET to `/libraries/<LibraryId:UUID>/links/sent/`
+
+### Listing Received Link Requests
+This shows the Libraries which have Sent Link Requests to the Library specified in the URI, which have not yet been accepted. 
+
+To List the Link Requests received by the specified Library, GET to `/libraries/<LibraryId:UUID>/links/received/` 
+
+### Requesting Library Links
+
+POST to `/libraries/<LibraryId:UUID>/links/request/`
+
+    {
+    	"TargetLibraryId": "<LibraryId:UUID>",
+    }    
+
+Returns:
+
+[HTTP200] if successful
+
+[HTTP400 - A link request for these libraries already exists] if a Link Request has already been sent to the Target Library from the authenticated User's Library
+
+[HTTP400 - This library is already linked to the specified library] if the two Libraries are already Linked
+
+[HTTP400 - You can't link to yourself] if a Library Sends a Link Request to Itself
+
+[HTTP404 - Not Found] if the Target Library does not exist
+
+[HTTP403 - User <Authenticated UserId:UUID> is not authorized for <LibraryId:UUID>] if requested by a non-Admin user send
+
+### Accepting Library Links
+POST to `/libraries/<LibraryId:UUID>/links/accept/`
+
+    {
+    	"RequestingLibraryId": "<LibraryId:UUID>",
+    }
+
+Returns:
+
+[HTTP200] if successful
+
+[HTTP400 - This library did not receive a link request from the specified library] if a Link Request has already been sent to the Target Library from the authenticated User's Library
+
+[HTTP400 - This library is already linked to the specified library] if the two Libraries are already Linked
+
+[HTTP403 - User <Authenticated UserId:UUID> is not authorized for <LibraryId:UUID>] if requested by a non-Admin user send
+
+
 ## Book Operations
 All require authentication
 
@@ -63,7 +118,7 @@ All require authentication
 
 GET to `/libraries/<libraryId:UUID>/books`
 
-Returns BookSearchResult:
+Returns a plurality of '**BookSearchResult**s':
 
     [
 		{
@@ -117,91 +172,6 @@ Returns:
 
 [HTTP403 - Forbidden:User <Authenticated UserId:UUID> is not authorized for <LibraryId:UUID>] if requested by a non-Admin user send
 
-### Link Operations
-
-Listing Library Links
-
-GET to `/libraries/<LibraryId:UUID>/links/` returns:
-
-	[
-		{
-    		"id": "<LibraryId:UUID>",
-    		"name": "<Name of Library:string>"
-    	},
-    	{
-    		"id": "<LibraryId:UUID>",
-    		"name": "<Name of Library:string>"
-    	}
-	]
-
-### Listing Sent Link Requests
-
-GET to `/libraries/<LibraryId:UUID>/links/sent/` returns:
-
-	[
-		{   
-    		"id": "<LibraryId:UUID>",
-    		"name": "<Name of Library:string>"
-    	},
-    	{
-    		"id": "<LibraryId:UUID>",
-    		"name": "<Name of Library:string>"
-    	}
-	]
-
-### Listing Received Link Requests
-
-GET to `/libraries/<LibraryId:UUID>/links/received/` returns:
-
-	[
-		{
-    		"id": "<LibraryId:UUID>",
-    		"name": "<Name of Library:string>"
-    	},
-    	{
-    		"id": "<LibraryId:UUID>",
-    		"name": "<Name of Library:string>"
-    	}
-	]
-
-### Requesting Library Links
-
-POST to `/libraries/<LibraryId:UUID>/links/request/`
-
-    {
-    	"TargetLibraryId": "<LibraryId:UUID>",
-    }    
-
-Returns:
-
-[HTTP200] if successful
-
-[HTTP400 - A link request for these libraries already exists] if a Link Request has already been sent to the Target Library from the authenticated User's Library
-
-[HTTP400 - This library is already linked to the specified library] if the two Libraries are already Linked
-
-[HTTP400 - You can't connect to yourself] if a Library Sends a Link Request to Itself
-
-[HTTP404 - Not Found] if the Target Library does not exist
-
-[HTTP403 - User <Authenticated UserId:UUID> is not authorized for <LibraryId:UUID>] if requested by a non-Admin user send
-
-### Accepting Library Links
-POST to `/libraries/<LibraryId:UUID>/links/accept/`
-
-    {
-    	"RequestingLibraryId": "<LibraryId:UUID>",
-    }
-
-Returns:
-
-[HTTP200] if successful
-
-[HTTP400 - This library did not receive a link request from the specified library] if a Link Request has already been sent to the Target Library from the authenticated User's Library
-
-[HTTP400 - This library is already linked to the specified library] if the two Libraries are already Linked
-
-[HTTP403 - User <Authenticated UserId:UUID> is not authorized for <LibraryId:UUID>] if requested by a non-Admin user send
 
 ### Searching for Books
 
@@ -211,4 +181,4 @@ Only Libraries to which you are connected are searched
 
 GET to `/books/<search term:string>/`
 
-Returns BookSearchResult as above.
+Returns **BookSearchResult** as above.
