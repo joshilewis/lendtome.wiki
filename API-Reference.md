@@ -1,4 +1,4 @@
-Base URI is  https://es.lend-to.me/api/. All paths specified below are relative to this
+Base URI is  https://lend-to.me/api/. All paths specified below are relative to this
 
 To register an account, first sign in with one of:
 
